@@ -1,0 +1,14 @@
+<app-a-ngrx-table
+  class="custom-table"
+  [ngReloadAction] = reloadAction
+  [ngDataSignal] =  dataSignal
+  [ngLoadingSignal] =  loadingSignal
+  [trackByID] =  trackById
+
+  [tableName]="'userData'"
+  [actionsForTable]="actionsForTable"
+  [columnsWithHeaders]="tableHeaders"
+  [deleteConfirmMsg]="'Delete user'"
+
+  (actionInitiated)="actionExecute($event)"
+></app-a-ngrx-table>

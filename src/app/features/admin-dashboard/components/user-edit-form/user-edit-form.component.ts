@@ -1,0 +1,62 @@
+import { Component, effect, inject, signal } from '@angular/core';
+import { FormBuilder, FormGroup, FormsModule, ReactiveFormsModule, Validators} from '@angular/forms';
+import { MatFormFieldModule } from '@angular/material/form-field';
+import { MatInputModule } from '@angular/material/input';
+import { MatTooltipModule } from '@angular/material/tooltip';
+import { MatSelectModule } from '@angular/material/select';
+import { MatSlideToggleModule } from '@angular/material/slide-toggle';
+import { CdkDrag, CdkDragHandle } from '@angular/cdk/drag-drop';
+import { MAT_DIALOG_DATA, MatDialogRef } from '@angular/material/dialog';
+import { IUser } from '@core/models/user.models';
+import { Store } from '@ngrx/store';
+import { adminActions } from '../../ngrx/admin.actions';
+import { usersDataFeature } from '../../ngrx/admin.reducer';
+@Component({
+  selector: 'app-user-edit-form',
+  imports: [
+    FormsModule,
+    ReactiveFormsModule,
+    MatFormFieldModule,
+    MatInputModule,
+    MatTooltipModule,
+    MatSelectModule,
+    MatSlideToggleModule,
+    CdkDrag,
+    CdkDragHandle,
+  ],
+  templateUrl: './user-edit-form.component.html',
+  styleUrl: './user-edit-form.component.scss',
+})
+export class UserEditFormComponent {
+  private store = inject(Store)
+  private builder = inject(FormBuilder);
+
+  public userData = signal<IUser>(inject<IUser>(MAT_DIALOG_DATA));
+  public isLoading = this.store.selectSignal(usersDataFeature.selectIsLoading)
+  public isSuccess = this.store.selectSignal(usersDataFeature.selectLastSuccessAction);
+
+  public formUser: FormGroup;
+  public formUserRef = inject(MatDialogRef<UserEditFormComponent>);
+  public roles: string[] = ['user', 'admin'];
+  
+  constructor() {
+    this.formUser = this.builder.nonNullable.group({
+      _id: [null],
+      userId: [null, { validators: Validators.required }],
+      role: [null],
+      email: [null],
+      emailConfirmed: [false],
+      token: [null],
+      passwordToken: [null],
+    });
+    effect(() => this.userData() ? this.formUser.patchValue(this.userData()) : null);
+    effect(() => this.isSuccess() ? this.formUserRef.close() : null);
+  }
+  sumbitForm() {
+    this.store.dispatch(adminActions.userUpdate(this.formUser.value))
+  }
+
+  get userId() {
+    return this.formUser.get('userId');
+  }
+}
