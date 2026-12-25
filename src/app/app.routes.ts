@@ -8,7 +8,6 @@ import {
 import * as adminUsersEffects from './features/admin-dashboard/ngrx/admin-users.effects';
 import * as adminTokensEffects from './features/admin-dashboard/ngrx/admin-tokens.effects';
 import { ConfigService } from '@core/services/config.service';
-import { SnacksService } from '@shared/snacks.service';
 import { inject } from '@angular/core';
 import { AdminDataAPIService } from './features/admin-dashboard/data-access/admin-data-api.service';
 export const appRoutes: Routes = [
@@ -16,7 +15,6 @@ export const appRoutes: Routes = [
     path: '',
     providers: [
       ConfigService,
-      SnacksService,
       AdminDataAPIService,
       provideState(usersDataFeature),
       provideState(tokenFeature),

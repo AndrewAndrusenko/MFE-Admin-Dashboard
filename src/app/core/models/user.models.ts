@@ -1,7 +1,4 @@
-import { IJWTPayload } from "@mfe/contracts"
-
-export const AcRoles = ['user','admin','none'] as const
-export type TAcRole = (typeof AcRoles)[number]
+import { IJWTPayload, TAcRole } from "@mfe/contracts"
 export interface IUser {
   _id:string,
   userId:string,

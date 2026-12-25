@@ -13,7 +13,6 @@ export class ConfigService {
     private configData:IConfing|undefined = undefined
     loadConfigData():Observable<boolean> {
         let configURL = new URL( 'env.config.prod.json',  import.meta.url).href
-        console.log('admin configURL',configURL )
         return this.http.get<IConfing>(configURL).pipe(
             take(1),
             tap(data=>this.configData = data),

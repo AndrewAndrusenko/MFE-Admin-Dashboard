@@ -18,7 +18,6 @@ export class AdminDataAPIService {
     }
   }
   getAllUsersData():Observable<IUser[]> {
-    console.log('this.configService.config',this.configService.config )
     return this.http.get<IUser[]>(this.configService.config?.REST_ENDPOINT+'admin/all')
     .pipe(catchError(err => throwError(() => err)))
   }

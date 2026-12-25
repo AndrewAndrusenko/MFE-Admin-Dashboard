@@ -1,0 +1,20 @@
+24/12/26
+Init commit + mfe setup
+build(deps): migration to mfe native federation
+build(mfe): bootstrap app to native federation
+
+refactor(routing/root services):
+  * root services changed to the route scoped ones
+  * routes init refactored according with migration to mfe architecture. 
+  * root scoped services are wired as provides
+  * app.config app initilization hook replaced with resolve block
+refactor(mongodb intrefaces): intrefaces imported from the mongodb driver have been replaced with light internal replicas 
+
+refactor(user intrefaces => mfe/contracts)
+  * core user intrefaces (IJWTPayload, TAcRole) related to authentication state have been moved to a separate internal package @mfe/contracts.  
+
+25/12/26
+refactor(notification)
+  * notification are wired via new global rxjs based event bus to the shell mfe
+  * event bus in being injected via token from global @mfe/contracts package
+- removed console.log
