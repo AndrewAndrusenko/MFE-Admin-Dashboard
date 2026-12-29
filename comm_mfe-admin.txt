@@ -18,3 +18,10 @@ refactor(notification)
   * notification are wired via new global rxjs based event bus to the shell mfe
   * event bus in being injected via token from global @mfe/contracts package
 - removed console.log
+
+refactor(layout => apps list)
+  * all navigation to the remotes extracted from the layout and replaced with home button linked to a new component app list
+  * add new component app list component. The component provides grid-cards intreface with links to the available remotes mfes
+
+29/12/26
+build: update build scripts
